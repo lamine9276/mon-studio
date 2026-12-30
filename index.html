@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><title>Mon studio</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#15100d">
+<meta name="robots" content="noindex"><meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self' blob: data:; script-src 'self'; style-src 'self' 'unsafe-inline'; connect-src 'self' blob: https://generativelanguage.googleapis.com; media-src blob:; base-uri 'none'; form-action 'none'">
+<link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon.png"><link rel="apple-touch-icon" href="icon.png">
+<style>
+:root{color-scheme:dark;--bg:#15100d;--p:#271e19;--l:#4b3c33;--ink:#fff6e6;--dim:#c9b8a6;--r:#f0573a}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 system-ui,sans-serif;padding:max(16px,env(safe-area-inset-top)) 16px 190px}
+main{max-width:680px;margin:auto}h1{font-size:32px;line-height:1.05;margin:4px 0 16px}h2{font-size:20px;margin:0 0 8px}
+button,input,select,textarea{font:inherit;color:inherit}
+button,select,.file{min-height:46px;border:1px solid var(--l);background:var(--p);border-radius:10px;padding:8px 14px;cursor:pointer}
+input[type=text],input[type=search],input[type=password],textarea,select{width:100%;background:var(--p);border:1px solid var(--l);border-radius:10px;padding:12px}
+textarea{resize:vertical;min-height:110px;display:block}label{display:block;margin:16px 0 6px;font-weight:600}
+:focus-visible{outline:3px solid var(--r);outline-offset:2px}button:disabled{opacity:.5}
+.main{background:var(--r);color:#15100d;border:0;font-weight:700;width:100%;min-height:56px;font-size:18px;margin-top:20px}
+.seg{display:flex;gap:4px;background:var(--p);padding:4px;border-radius:12px}.seg button{flex:1;border:0;background:none}.seg .on{background:var(--ink);color:#15100d;font-weight:700}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 12px}
+.sw{display:flex;align-items:center;gap:12px;font-weight:600;min-height:46px}.sw input{width:24px;height:24px;accent-color:var(--r)}
+.dim{color:var(--dim);font-size:15px}.err{color:#ffb3a1}
+.song{display:grid;grid-template-columns:60px minmax(0,1fr) 46px;gap:12px;align-items:center;padding:10px 0;border-bottom:1px solid #2f251f}
+.song button{padding:0;border:0;background:none}.cov{width:60px;height:60px;border-radius:8px;overflow:hidden;display:block}.cov svg{display:block;width:100%;height:100%}
+.t{text-align:left}.t b,.t span{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.now b{color:var(--r)}
+nav{position:fixed;inset:auto 0 0;background:#0d0a08;z-index:4;padding-bottom:env(safe-area-inset-bottom)}nav>div{max-width:680px;margin:auto}
+.tabs{display:flex}.tabs button{flex:1;border:0;background:none;border-radius:0;min-height:56px;color:var(--dim)}.tabs .on{color:var(--r);font-weight:700}
+#pl{padding:10px 16px 0}#pl .l{display:flex;align-items:center;gap:10px}#pl b{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#pl button{min-width:46px;padding:6px 12px}#seek{width:100%;height:30px;accent-color:var(--r);margin:0}
+dialog{background:var(--bg);color:var(--ink);border:1px solid var(--l);border-radius:16px;width:min(620px,calc(100vw - 24px));max-height:88vh;overflow:auto;padding:18px}dialog::backdrop{background:#000a}
+pre{white-space:pre-wrap;overflow-wrap:anywhere;font:inherit;background:var(--p);border-radius:10px;padding:12px;margin:0}
+ol{padding-left:22px}li{margin-bottom:8px}a{color:#ff9a83}
+#toast{position:fixed;left:16px;right:16px;bottom:170px;max-width:648px;margin:auto;background:var(--ink);color:#15100d;border-radius:10px;padding:12px 14px;z-index:9;font-weight:600}
+</style></head><body><main>
+
+<section id="v-creer"><h1>Créer</h1>
+<div class="seg"><button data-m="simple" class="on">Simple</button><button data-m="avance">Avancé</button></div>
+<div id="m-simple"><label for="desc">Décris ta chanson</label><textarea id="desc" placeholder="Style, ambiance, instruments, sujet…"></textarea></div>
+<div id="m-avance" hidden>
+<label for="titre">Titre</label><input id="titre" type="text" maxlength="80">
+<div id="bl-par"><label for="paroles">Paroles</label><textarea id="paroles" style="min-height:190px" placeholder="Laisse vide et l’IA écrit les paroles"></textarea>
+<div class="row" id="tags"><button>[Intro]</button><button>[Couplet]</button><button>[Refrain]</button><button>[Pont]</button><button>[Fin]</button></div></div>
+<label for="style">Style</label><textarea id="style" placeholder="Genre, tempo, instruments, son…"></textarea>
+<label for="exclure">À éviter</label><input id="exclure" type="text">
+<div class="two" id="bl-voix"><div><label for="voix">Voix</label><select id="voix"><option value="">Automatique</option><option value="male lead vocals">Homme</option><option value="female lead vocals">Femme</option></select></div>
+<div><label for="langue">Langue du chant</label><select id="langue"><option value="">Automatique</option><option value="French">Français</option><option value="Arabic">Arabe</option><option value="English">Anglais</option></select></div></div>
+<label>Audio de départ, instrumental</label><div class="row"><label class="file" style="margin:0" for="ref">Choisir un MP3 ou WAV</label><input id="ref" type="file" accept="audio/mpeg,audio/wav,.mp3,.wav" hidden><button id="ref-x" hidden>Retirer</button></div>
+<p class="dim" id="ref-n">Seulement un son à toi ou que tu as le droit d’utiliser, sans voix.</p>
+</div>
+<label class="sw"><input id="instru" type="checkbox"> Instrumental, sans voix</label>
+<div class="two"><div><label for="duree">Durée</label><select id="duree"><option value="0">Essai, 30 s</option><option value="1">1 min</option><option value="2">2 min</option><option value="3" selected>3 min</option><option value="4">4 min</option><option value="5">5 min</option></select></div>
+<div><label for="nb">Versions</label><select id="nb"><option>1</option><option selected>2</option></select></div></div>
+<button class="main" id="go">Créer</button><p class="dim" id="cout"></p></section>
+
+<section id="v-biblio" hidden><h1>Mes chansons</h1><input id="cherche" type="search" placeholder="Chercher" aria-label="Chercher"><div class="row"><button id="f-fav" aria-pressed="false">Favoris</button></div><div id="liste"></div></section>
+
+<section id="v-regl" hidden><h1>Réglages</h1><h2>Clé Google</h2>
+<ol><li>Ouvre <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">aistudio.google.com/apikey</a> et connecte-toi.</li><li>Crée une clé et active la facturation : Lyria n’a pas d’offre gratuite.</li><li>Mets un plafond de dépense dans la facturation Google.</li><li>Colle la clé ici.</li></ol>
+<label for="cle">Clé</label><input id="cle" type="password" autocomplete="off" spellcheck="false"><div class="row"><button id="cle-ok">Enregistrer la clé</button><button id="cle-x">Effacer la clé</button></div>
+<p class="dim" id="cle-e"></p><p class="dim">Elle reste dans ce navigateur et n’est envoyée qu’à Google. N’utilise pas l’appli sur un téléphone partagé.</p>
+<h2 style="margin-top:28px">Dépense estimée ce mois-ci</h2><p id="dep" style="font-size:28px;font-weight:700;margin:0"></p><p class="dim">Comptée par l’appli. Le montant réel est sur ton compte Google.</p></section>
+</main>
+<nav><div id="pl" hidden><div class="l"><button id="pp">Lire</button><b id="pt"></b><span class="dim" id="pc"></span></div><input id="seek" type="range" min="0" max="1000" value="0" aria-label="Position"></div>
+<div class="tabs"><button data-v="creer" class="on">Créer</button><button data-v="biblio">Mes chansons</button><button data-v="regl">Réglages</button></div></nav>
+<dialog id="dlg" aria-label="Chanson"></dialog><div id="toast" role="status" hidden></div><audio id="au"></audio>
+<script src="lyria.js"></script><script src="app.js"></script></body></html>
